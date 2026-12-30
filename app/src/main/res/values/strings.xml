@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">WeatherApp</string>
+    <string name="search_location">Buscar ubicación</string>
+    <string name="delete_search">Borrar búsqueda</string>
+    <string name="no_location_founded">No encontramos esa ubicación</string>
+    <string name="two_letters_at_least">Escribe al menos 2 letras</string>
+    <string name="no_location_permission_search_a_city">Sin permiso de ubicación. Busca una ciudad para ver su clima</string>
+    <string name="check_if_GPS_on">No pudimos obtener tu ubicación. Revisa que el GPS esté activo</string>
+    <string name="search_location_to_see_his_weather">Busca una ubicación para ver su clima</string>
+    <string name="try_again">Reintentar</string>
+    <string name="today">Hoy</string>
+    <string name="no_internet_conection">Sin conexión a internet</string>
+    <string name="check_API_KEY">Revisa la API key</string>
+    <string name="service_down">El servidor no está disponible</string>
+    <string name="unexpected_error">Ocurrió un error inesperado</string>
+    <string name="my_location">Usar mi ubicación</string>
+    <string name="location_permission_needed">Activa el permiso de ubicación en Ajustes</string>
+    <string name="recent_searches">Búsquedas recientes</string>
 </resources>
