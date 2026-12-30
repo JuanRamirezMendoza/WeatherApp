@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -53,7 +54,7 @@ class HomeViewModel @Inject constructor(
             is HomeIntent.LocationPermissionResult -> onPermissionResult(intent.granted)
             HomeIntent.RetryLocation -> loadCurrentLocation()
             HomeIntent.UseMyLocation -> {
-                onQueryChanged("") // cierra la búsqueda
+                onQueryChanged("")
                 loadCurrentLocation()
             }
             is HomeIntent.DaySelected ->
@@ -68,7 +69,6 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun search(query: String, debounceMillis: Long) {
-        // Cancela la búsqueda anterior para no mostrar respuestas viejas
         searchJob?.cancel()
         val isLongEnough = query.trim().length >= SearchLocationsUseCase.MIN_QUERY_LENGTH
 
@@ -83,7 +83,7 @@ class HomeViewModel @Inject constructor(
         if (!isLongEnough) return
 
         searchJob = viewModelScope.launch {
-            delay(debounceMillis) // debounce: espera a que el usuario deje de escribir
+            delay(debounceMillis.milliseconds)
             when (val result = searchLocations(query)) {
                 is DataResult.Success -> _state.update {
                     it.copy(

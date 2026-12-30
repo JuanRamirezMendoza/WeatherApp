@@ -3,7 +3,6 @@ package com.example.weatherapp.data.remote
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-// La API key la agrega un interceptor en NetworkModule
 interface WeatherApi {
     @GET("search.json")
     suspend fun searchLocations(

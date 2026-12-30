@@ -100,11 +100,9 @@ private fun ForecastDetails(
         }
 
         forecast.days.getOrNull(selectedDayIndex)?.let { day ->
-            // key: al cambiar de día, la lista vuelve a su posición inicial
             key(selectedDayIndex) {
                 HourlyChart(
                     hours = day.hours,
-                    // Hoy empieza en la hora actual; los otros días, a las 00:00
                     initialIndex = if (selectedDayIndex == 0) forecast.currentHourIndex else 0
                 )
             }

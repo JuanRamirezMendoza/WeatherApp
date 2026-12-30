@@ -59,7 +59,6 @@ import com.example.weatherapp.ui.theme.OnCard
 import com.example.weatherapp.ui.theme.WeatherAppTheme
 import com.example.weatherapp.ui.theme.appButtonColors
 
-// Conecta el ViewModel con la pantalla
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
@@ -72,7 +71,6 @@ fun HomeRoute(
     HomeScreen(state = state, onIntent = viewModel::onIntent, modifier = modifier)
 }
 
-// Pide el permiso de ubicación una sola vez al abrir el Home
 @Composable
 private fun LocationPermissionEffect(onResult: (Boolean) -> Unit) {
     val context = LocalContext.current
@@ -96,7 +94,6 @@ private fun LocationPermissionEffect(onResult: (Boolean) -> Unit) {
     }
 }
 
-// Usa la ubicación si hay permiso; si no, lo pide
 @Composable
 private fun rememberMyLocationAction(onIntent: (HomeIntent) -> Unit): () -> Unit {
     val context = LocalContext.current
@@ -119,7 +116,6 @@ private fun rememberMyLocationAction(onIntent: (HomeIntent) -> Unit): () -> Unit
     }
 }
 
-// Sin ViewModel: se puede previsualizar y probar
 @Composable
 fun HomeScreen(
     state: HomeUiState,
@@ -131,7 +127,6 @@ fun HomeScreen(
     var isSearchFocused by remember { mutableStateOf(false) }
     val showHistory = isSearchFocused && state.query.isBlank() && state.recentLocations.isNotEmpty()
 
-    // Con la búsqueda abierta, "atrás" la cierra en vez de salir de la app
     BackHandler(enabled = state.query.isNotEmpty() || showHistory) {
         focusManager.clearFocus()
         onIntent(HomeIntent.QueryChanged(""))
