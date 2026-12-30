@@ -48,7 +48,12 @@ private fun ForecastDayDto.toDomain() = DayForecast(
     conditionText = day.condition.text,
     conditionIconUrl = "https:${day.condition.icon}",
     avgTempC = day.avgTempC,
-    hours = hour.map { it.toDomain() }
+    hours = hour.map { it.toDomain() },
+    maxTempC = day.maxTempC,
+    minTempC = day.minTempC,
+    rainChance = day.rainChance,
+    sunrise = astro.sunrise,
+    sunset = astro.sunset,
 )
 
 private fun HourDto.toDomain() = HourForecast(

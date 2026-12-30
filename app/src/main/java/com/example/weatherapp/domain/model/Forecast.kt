@@ -22,7 +22,12 @@ data class DayForecast(
     val conditionText: String,
     val conditionIconUrl: String,
     val avgTempC: Double,
-    val hours: List<HourForecast>
+    val hours: List<HourForecast>,
+    val maxTempC: Double,
+    val minTempC: Double,
+    val rainChance: Int,
+    val sunrise: String,
+    val sunset: String,
 )
 
 data class HourForecast(

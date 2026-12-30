@@ -39,8 +39,12 @@ data class ForecastDto(
 data class ForecastDayDto(
     val date: String,
     val day: DayDto,
-    val hour: List<HourDto>
+    val hour: List<HourDto>,
+    val astro: AstroDto,
 )
+
+@Serializable
+data class AstroDto(val sunrise: String, val sunset: String)
 
 @Serializable
 data class HourDto(
@@ -54,6 +58,9 @@ data class HourDto(
 @Serializable
 data class DayDto(
     @SerialName("avgtemp_c") val avgTempC: Double,
+    @SerialName("maxtemp_c") val maxTempC: Double,
+    @SerialName("mintemp_c") val minTempC: Double,
+    @SerialName("daily_chance_of_rain") val rainChance: Int,
     val condition: ConditionDto
 )
 

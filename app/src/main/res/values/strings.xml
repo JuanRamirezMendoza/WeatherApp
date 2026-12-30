@@ -16,4 +16,8 @@
     <string name="my_location">Usar mi ubicación</string>
     <string name="location_permission_needed">Activa el permiso de ubicación en Ajustes</string>
     <string name="recent_searches">Búsquedas recientes</string>
+    <string name="sunrise">Amanecer</string>
+    <string name="sunset">Atardecer</string>
+    <string name="rain_chance">Prob. de lluvia</string>
+    <string name="max_min">Máx. / Mín.</string>
 </resources>

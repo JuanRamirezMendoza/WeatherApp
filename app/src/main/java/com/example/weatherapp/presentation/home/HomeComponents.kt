@@ -106,6 +106,7 @@ private fun ForecastDetails(
                     initialIndex = if (selectedDayIndex == 0) forecast.currentHourIndex else 0
                 )
             }
+            DayDetailsCard(day)
         }
     }
 }

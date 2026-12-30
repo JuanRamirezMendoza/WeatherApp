@@ -1,5 +1,6 @@
 package com.example.weatherapp.data
 
+import com.example.weatherapp.data.remote.AstroDto
 import com.example.weatherapp.data.remote.ConditionDto
 import com.example.weatherapp.data.remote.CurrentDto
 import com.example.weatherapp.data.remote.DayDto
@@ -35,7 +36,14 @@ fun forecastResponse(localTimeEpoch: Long = 2500) = ForecastResponseDto(
         forecastDays = listOf(
             ForecastDayDto(
                 date = "2026-12-29",
-                day = DayDto(avgTempC = 23.4, condition = condition),
+                day = DayDto(
+                    avgTempC = 23.4,
+                    maxTempC = 27.5,
+                    minTempC = 20.2,
+                    rainChance = 59,
+                    condition = condition
+                ),
+                astro = AstroDto("06:02 AM", "05:45 PM"),
                 hour = listOf(
                     hour(1000, "2026-12-29 00:00"),
                     hour(2000, "2026-12-29 01:00"),
